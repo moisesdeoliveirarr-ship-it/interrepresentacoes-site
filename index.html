@@ -82,6 +82,7 @@
   .head p{max-width:430px;margin:0;color:var(--muted)}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .grid.three{grid-template-columns:repeat(3,1fr)}
+  .grid.five{grid-template-columns:repeat(5,1fr)}
   .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s}
   .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px -24px rgba(10,74,41,.5)}
   .card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--mist)}
@@ -126,7 +127,7 @@
 
   @media (max-width:960px){
     .hero-grid,.band-grid,.contact-grid{grid-template-columns:1fr}
-    .grid,.grid.three{grid-template-columns:repeat(2,1fr)}
+    .grid,.grid.three,.grid.five{grid-template-columns:repeat(2,1fr)}
     nav.links{display:none}
     .band-img{min-height:260px}
     .band-body{padding:44px 24px}
@@ -158,6 +159,7 @@
     <nav class="links">
       <a href="#graos" data-pt="Grãos" data-en="Grains">Grãos</a>
       <a href="#frango" data-pt="Frango" data-en="Chicken">Frango</a>
+      <a href="#frutas" data-pt="Frutas" data-en="Fruits">Frutas</a>
       <a href="#beneficiamento" data-pt="Beneficiamento" data-en="Processing">Beneficiamento</a>
       <a href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
     </nav>
@@ -253,6 +255,19 @@
     </div>
   </section>
 
+  <section id="frutas" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow" data-pt="Frutas e hortifrúti" data-en="Fruits &amp; vegetables">Frutas e hortifrúti</span>
+          <h2 data-pt="Frutas e legumes frescos" data-en="Fresh fruits and vegetables">Frutas e legumes frescos</h2>
+        </div>
+        <p data-pt="Produtos frescos, por contêiner até Georgetown ou por estrada até Lethem." data-en="Fresh produce, by container to Georgetown or by road to Lethem.">Produtos frescos, por contêiner até Georgetown ou por estrada até Lethem.</p>
+      </div>
+      <div class="grid five" id="grid-frutas"></div>
+    </div>
+  </section>
+
   <section class="contact" id="contato">
     <div class="wrap contact-grid">
       <div class="panel">
@@ -300,6 +315,18 @@
     ["1562967916-eb82221dfb92","Empanados","Breaded products","Nuggets e tiras empanadas","Nuggets and breaded strips"],
     ["1770222341238-15b5665fa1ce","Linguiça de frango","Chicken sausage","Frescal e defumada","Fresh and smoked"]
   ];
+  const FRUITS = [
+    ["1641210444019-f61749d2951f","Uva vermelha","Red grapes","Sem semente","Seedless"],
+    ["1632576883732-f131be0be48a","Uva verde","Green grapes","Sem semente","Seedless"],
+    ["1698305819486-ecca56daaba3","Uva Núbia","Nubia grapes","Preta, com semente","Black, seeded"],
+    ["1596363505729-4190a9506133","Uva Vitória","Vitoria grapes","Preta, sem semente","Black, seedless"],
+    ["1560806887-1e4cd0b6cbd6","Maçã","Apples","Frescas e selecionadas","Fresh and selected"],
+    ["1788512337751-a72653292850","Pera D'Anjou","D'Anjou pears","Firme e suculenta","Firm and juicy"],
+    ["1671624749229-7d37826013b5","Abacate","Avocados","Fresco e selecionado","Fresh and selected"],
+    ["1553279768-865429fa0078","Manga","Mangoes","Doce e aromática","Sweet and fragrant"],
+    ["1758055660285-d32b7b3b1e77","Gengibre","Ginger","Raiz fresca","Fresh root"],
+    ["1518977822534-7049a61ee0c2","Tomate","Tomatoes","Por estrada até Lethem","By road to Lethem"]
+  ];
   function fill(id, items){
     const box = document.getElementById(id);
     items.forEach(([img, pt, en, dpt, den]) => {
@@ -315,6 +342,7 @@
   }
   fill("grid-graos", GRAINS);
   fill("grid-frango", CHICKEN);
+  fill("grid-frutas", FRUITS);
 
   const WA_TEXT = { pt: "Olá, Moisés! Gostaria de uma cotação.", en: "Hi Moisés! I'd like a quote." };
   const MAIL_SUBJ = { pt: "Pedido de cotação", en: "Quote request" };
